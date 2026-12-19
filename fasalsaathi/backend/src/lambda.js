@@ -1,7 +1,5 @@
-'use strict';
-
-const serverless = require('serverless-http');
-const { createApp } = require('./app');
+import serverless from 'serverless-http';
+import { createApp } from './app.js';
 
 // Created once per container, reused across warm invocations.
-exports.handler = serverless(createApp());
+export const handler = serverless(createApp());

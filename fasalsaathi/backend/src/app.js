@@ -1,10 +1,18 @@
-'use strict';
+import express from 'express';
 
-const express = require('express');
-
-function createApp() {
+export function createApp() {
   const app = express();
   app.disable('x-powered-by');
+
+  // Allow the Vite dev server to call this backend locally
+  app.use((req, res, next) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'content-type');
+    if (req.method === 'OPTIONS') return res.sendStatus(204);
+    next();
+  });
+
   // Images (Step 7) arrive as base64 JSON; API Gateway caps payloads at 10 MB anyway.
   app.use(express.json({ limit: '4mb' }));
 
@@ -31,5 +39,3 @@ function createApp() {
 
   return app;
 }
-
-module.exports = { createApp };

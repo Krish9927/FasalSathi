@@ -1,9 +1,7 @@
-'use strict';
-
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const { createApp } = require('../src/app');
-const { handler } = require('../src/lambda');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createApp } from '../src/app.js';
+import { handler } from '../src/lambda.js';
 
 function listen() {
   return new Promise((resolve) => {
