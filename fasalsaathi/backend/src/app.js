@@ -1,4 +1,5 @@
 import express from 'express';
+import adviseRouter from './routes/advise.js';
 
 export function createApp() {
   const app = express();
@@ -23,6 +24,8 @@ export function createApp() {
       time: new Date().toISOString(),
     });
   });
+
+  app.use('/advise', adviseRouter);
 
   // Unknown route -> JSON 404 (keeps the frontend's error handling simple)
   app.use((_req, res) => {
